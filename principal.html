@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SABORES - Panel Principal</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <h2>SABORES</h2>
+            </div>
+        </div>
+
+        <div class="sidebar-menu">
+            <div class="menu-section">
+                <h3>NAVEGACIÓN</h3>
+                <a href="#inicio" class="menu-item active" data-section="inicio">
+                    <span class="item-number">01</span>
+                    <i class="fas fa-home"></i>
+                    <span class="item-text">INICIO</span>
+                </a>
+                <a href="#recetario" class="menu-item" data-section="recetario">
+                    <span class="item-number">02</span>
+                    <i class="fas fa-clipboard-list"></i>
+                    <span class="item-text">RECETARIO</span>
+                </a>
+                <a href="#libro-recetas" class="menu-item" data-section="libro-recetas">
+                    <span class="item-number">03</span>
+                    <i class="fas fa-book"></i>
+                    <span class="item-text">LIBRO DE RECETAS</span>
+                </a>
+                <a href="#nosotros" class="menu-item" data-section="nosotros">
+                    <span class="item-number">04</span>
+                    <i class="fas fa-users"></i>
+                    <span class="item-text">NOSOTROS</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <a href="#" class="logout-btn" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                CERRAR SESIÓN
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Header -->
+        <header class="content-header">
+            <div class="header-title">
+                <h1>PANEL PRINCIPAL</h1>
+                <p>Gestión del Recetario</p>
+            </div>
+            <div class="user-info">
+                <span id="user-name">Usuario</span>
+                <div class="user-avatar">
+                    <i class="fas fa-user"></i>
+                </div>
+            </div>
+        </header>
+
+        <!-- Secciones de Contenido -->
+        <div class="content-sections">
+            <!-- Sección Inicio -->
+            <section id="inicio" class="content-section active">
+                <!-- Hero Section -->
+                <div class="hero-section">
+                    <div class="hero-content">
+                        <div class="hero-text">
+                            <h1 class="hero-title">SABORES Restaurant</h1>
+                            <p class="hero-subtitle">Descubre recetas deliciosas, menús exclusivos y todo lo que necesitas para tu experiencia culinaria</p>
+                            
+                            <!-- Barra de búsqueda -->
+                            <div class="hero-search-container">
+                                <div class="hero-search-box">
+                                    <i class="fas fa-search"></i>
+                                    <input type="text" id="hero-search" placeholder="Busca recetas, ingredientes, menús...">
+                                    <button class="btn btn-primary hero-search-btn">
+                                        <i class="fas fa-search"></i>
+                                        Buscar
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="hero-features">
+                                <div class="feature-item">
+                                    <i class="fas fa-book"></i>
+                                    <span>Recetas</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <span>Planear tu menú</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-clipboard-list"></i>
+                                    <span>Recetarios</span>
+                                </div>
+                                <div class="feature-item">
+                                    <i class="fas fa-graduation-cap"></i>
+                                    <span>Aprende en línea</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="hero-image">
+                            <img src="imagen/postrefre.jpeg" 
+                                 alt="Delicioso postre gourmet" 
+                                 onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80'">
+                            <div class="hero-badge">
+                                <span>¡YA SALIÓ DEL HORNO!</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenido de bienvenida -->
+                <div class="welcome-section">
+                    <div class="welcome-content">
+                        <div class="welcome-card">
+                            <div class="welcome-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <h3>Explora Nuestro Recetario</h3>
+                            <p>Descubre deliciosas recetas con ingredientes detallados y pasos de preparación paso a paso.</p>
+                            <button class="btn btn-primary" onclick="cambiarSeccion('recetario')">
+                                Ver Recetario Completo
+                            </button>
+                        </div>
+                        
+                        <div class="welcome-card">
+                            <div class="welcome-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <h3>Cocina con Confianza</h3>
+                            <p>Todas nuestras recetas están probadas y validadas para garantizar los mejores resultados.</p>
+                        </div>
+                        
+                        <div class="welcome-card">
+                            <div class="welcome-icon">
+                                <i class="fas fa-download"></i>
+                            </div>
+                            <h3>Descarga en PDF</h3>
+                            <p>Guarda tus recetas favoritas en formato PDF para tenerlas siempre a mano.</p>
+                        </div>
+                    </div>
+
+                    <!-- Estadísticas del Recetario (solo admin) -->
+                    <div id="admin-stats" style="display: none;">
+                        <div class="section-header">
+                            <h2>Estadísticas del Recetario</h2>
+                            <p>Métricas y análisis de uso</p>
+                        </div>
+                        
+                        <div class="stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-book"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="total-recetas">0</h3>
+                                    <p>TOTAL RECETAS</p>
+                                </div>
+                                <div class="stat-trend up">
+                                    <i class="fas fa-arrow-up"></i>
+                                    +5%
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="recetas-visitadas">0</h3>
+                                    <p>RECETAS VISITADAS</p>
+                                </div>
+                                <div class="stat-trend up">
+                                    <i class="fas fa-arrow-up"></i>
+                                    +12%
+                                </div>
+                            </div>
+
+                            <div class="stat-card">
+                                <div class="stat-icon">
+                                    <i class="fas fa-download"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <h3 id="descargas-pdf">0</h3>
+                                    <p>DESCARGAS PDF</p>
+                                </div>
+                                <div class="stat-trend up">
+                                    <i class="fas fa-arrow-up"></i>
+                                    +8%
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recetas Más Visitadas -->
+                        <div class="section-header">
+                            <h2>Recetas Más Visitadas</h2>
+                            <p>Las recetas populares entre los usuarios</p>
+                        </div>
+                        
+                        <div class="recipes-grid" id="recetas-populares">
+                            <!-- Las recetas más visitadas se cargarán aquí -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección Recetario -->
+            <section id="recetario" class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>RECETARIO</h2>
+                        <p>Nuestras recetas especiales</p>
+                    </div>
+                    <button class="btn btn-primary" id="agregar-receta" style="display: none;">
+                        <i class="fas fa-plus"></i>
+                        NUEVA RECETA
+                    </button>
+                </div>
+
+                <!-- Barra de búsqueda -->
+                <div class="search-container">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="search-recipes" placeholder="🔍 Buscar recetas...">
+                        <button class="btn-clear-search" id="clear-search" style="display: none;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="recipes-grid" id="recipes-grid">
+                    <!-- Las recetas se cargan aquí -->
+                </div>
+            </section>
+
+            <!-- Sección Libro de Recetas -->
+            <section id="libro-recetas" class="content-section">
+                <div class="section-header">
+                    <h2>📚 LIBRO DE RECETAS</h2>
+                    <p>Obtén nuestro libro completo de recetas</p>
+                </div>
+
+                <div class="libro-container">
+                    <div class="libro-hero">
+                        <div class="libro-content">
+                            <div class="libro-text">
+                                <h1>Recibe Nuestro Libro Completo de Recetas</h1>
+                                <p class="libro-subtitle">Incluye todas nuestras recetas especiales, tips de cocina profesional y mucho más directamente en tu correo electrónico.</p>
+                                
+                                <div class="libro-benefits-grid">
+                                    <div class="benefit-card">
+                                        <div class="benefit-icon">
+                                            <i class="fas fa-file-pdf"></i>
+                                        </div>
+                                        <h4>Libro en PDF</h4>
+                                        <p>Formato digital de alta calidad</p>
+                                    </div>
+                                    
+                                    <div class="benefit-card">
+                                        <div class="benefit-icon">
+                                            <i class="fas fa-utensils"></i>
+                                        </div>
+                                        <h4>+20 Recetas</h4>
+                                        <p>Recetas exclusivas y probadas</p>
+                                    </div>
+                                    
+                                    <div class="benefit-card">
+                                        <div class="benefit-icon">
+                                            <i class="fas fa-graduation-cap"></i>
+                                        </div>
+                                        <h4>Tips Profesionales</h4>
+                                        <p>Técnicas de cocina expertas</p>
+                                    </div>
+                                    
+                                    <div class="benefit-card">
+                                        <div class="benefit-icon">
+                                            <i class="fas fa-list-alt"></i>
+                                        </div>
+                                        <h4>Listas Inteligentes</h4>
+                                        <p>Listas de compras organizadas</p>
+                                    </div>
+                                </div>
+
+                                <button class="btn btn-accent btn-large" id="solicitarLibroBtn">
+                                    <i class="fas fa-download"></i>
+                                    SOLICITAR LIBRO GRATIS
+                                </button>
+                            </div>
+                            
+                            <div class="libro-image">
+                                <img src="https://images.unsplash.com/photo-1547592180-85f173990554?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80" 
+                                     alt="Libro de recetas gourmet">
+                                <div class="libro-badge">
+                                    <span>¡GRATIS!</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Formulario de solicitud -->
+                    <div class="solicitud-section">
+                        <div class="solicitud-form">
+                            <h3>Recibe tu libro de recetas</h3>
+                            <p>Completa el formulario y te enviaremos el libro completo a tu correo electrónico</p>
+                            
+                            <form id="form-libro-recetas">
+                                <div class="form-group">
+                                    <label>Nombre Completo</label>
+                                    <input type="text" id="libro-nombre" placeholder="Tu nombre completo" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Correo Electrónico</label>
+                                    <input type="email" id="libro-email" placeholder="tu@correo.com" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" id="libro-terminos" required>
+                                        Acepto recibir el libro de recetas y promociones especiales
+                                    </label>
+                                </div>
+                                <button type="submit" class="btn btn-accent btn-block">
+                                    <i class="fas fa-envelope"></i>
+                                    ENVIAR LIBRO POR CORREO
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección Nosotros -->
+            <section id="nosotros" class="content-section">
+                <div class="section-header">
+                    <h2>SOBRE NOSOTRAS</h2>
+                    <p>Conoce más...</p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-history"></i>
+                        </div>
+                        <h3>NUESTRA HISTORIA</h3>
+                        <p>Fundado en 2025, gracias a nuestro profesor Esteban Angeles Molina porque impulso este proyecto.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>MISIÓN</h3>
+                        <p>Ofrecer una gran variedad de recetas para que cada persona haga deliciosos postres en sus casitas.</p>
+                    </div>
+
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>VISIÓN</h3>
+                        <p>Ser el recetario favorito, completo y amigable para los usuarios de toda la web.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal para Administrar Recetas -->
+    <div id="modal-receta" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>GESTIONAR RECETA</h3>
+                <span class="close">&times;</span>
+            </div>
+            <form id="form-receta" class="modal-form">
+                <div class="form-group">
+                    <label>Nombre de la Receta</label>
+                    <input type="text" name="nombre" required>
+                </div>
+                <div class="form-group">
+                    <label>Descripción</label>
+                    <textarea name="descripcion" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Precio</label>
+                    <input type="number" step="0.01" name="precio" required>
+                </div>
+                <div class="form-group">
+                    <label>URL de la Imagen</label>
+                    <input type="url" name="imagen" placeholder="https://ejemplo.com/imagen.jpg" required>
+                </div>
+                <div class="form-group">
+                    <label>Ingredientes (separados por comas)</label>
+                    <textarea name="ingredientes" placeholder="Ingrediente 1, Ingrediente 2, ..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Pasos de Preparación (uno por línea)</label>
+                    <textarea name="pasos" placeholder="Paso 1...&#10;Paso 2..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" name="activa" checked>
+                        Activar en el menú
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">GUARDAR RECETA</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Librerías -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

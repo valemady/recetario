@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalle de Receta - Sabores</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .back-button {
+            background: #4a7c59;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+
+        .back-button:hover {
+            background: #3a6547;
+        }
+
+        .recipe-detail-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+        }
+
+        .recipe-hero {
+            position: relative;
+            height: 400px;
+            overflow: hidden;
+        }
+
+        .recipe-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .recipe-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #4a7c59;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .recipe-content {
+            padding: 40px;
+        }
+
+        .recipe-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .recipe-title {
+            font-size: 2.5em;
+            color: #2c5530;
+            margin-bottom: 10px;
+        }
+
+        .recipe-description {
+            font-size: 1.2em;
+            color: #666;
+            line-height: 1.6;
+            max-width: 600px;
+        }
+
+        .recipe-meta {
+            display: flex;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #4a7c59;
+            font-weight: 500;
+        }
+
+        .recipe-details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .ingredients-section, .steps-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .section-title {
+            color: #2c5530;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #4a7c59;
+            padding-bottom: 10px;
+        }
+
+        .ingredients-list {
+            list-style: none;
+        }
+
+        .ingredients-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e9ecef;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .ingredients-list li:before {
+            content: "•";
+            color: #4a7c59;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        .steps-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+
+        .steps-list li {
+            counter-increment: step-counter;
+            padding: 20px 0 20px 50px;
+            border-bottom: 1px solid #e9ecef;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .steps-list li:before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 0;
+            top: 15px;
+            background: #4a7c59;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #4a7c59;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #3a6547;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #545b62;
+            transform: translateY(-2px);
+        }
+
+        .error-message {
+            text-align: center;
+            padding: 60px 20px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .error-message i {
+            font-size: 4em;
+            color: #dc3545;
+            margin-bottom: 20px;
+        }
+
+        .error-message h2 {
+            color: #dc3545;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .recipe-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .recipe-header {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .recipe-title {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🍳 Detalle de Receta</h1>
+            <button class="back-button" onclick="volverAlRecetario()">
+                <i class="fas fa-arrow-left"></i>
+                Volver al Recetario
+            </button>
+        </div>
+
+        <div id="recipe-content">
+            <!-- Aquí se cargará el contenido dinámico de la receta -->
+            <div class="error-message" id="error-message" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <h2>Receta no encontrada</h2>
+                <p>La receta que buscas no existe o ha sido eliminada.</p>
+                <button class="btn btn-primary" onclick="volverAlRecetario()" style="margin-top: 20px;">
+                    <i class="fas fa-arrow-left"></i>
+                    Volver al Recetario
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Obtener el ID de la receta desde la URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const recetaId = parseInt(urlParams.get('id'));
+
+        console.log('=== CARGANDO DETALLE DE RECETA ===');
+        console.log('ID de receta:', recetaId);
+
+        // Cargar y mostrar la receta
+        document.addEventListener('DOMContentLoaded', function() {
+            cargarRecetaDetalle();
+        });
+
+        function cargarRecetaDetalle() {
+            const recetas = JSON.parse(localStorage.getItem('recetas')) || [];
+            const recipeContent = document.getElementById('recipe-content');
+            const errorMessage = document.getElementById('error-message');
+
+            console.log('Total recetas disponibles:', recetas.length);
+            console.log('Recetas:', recetas);
+
+            // Validar el ID
+            if (isNaN(recetaId) || recetaId < 0 || recetaId >= recetas.length) {
+                console.error('❌ ID de receta inválido');
+                recipeContent.innerHTML = '';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            const receta = recetas[recetaId];
+            console.log('✅ Receta encontrada:', receta);
+
+            if (!receta) {
+                console.error('❌ Receta no encontrada');
+                recipeContent.innerHTML = '';
+                errorMessage.style.display = 'block';
+                return;
+            }
+
+            // Generar el HTML de la receta
+            recipeContent.innerHTML = `
+                <div class="recipe-detail-card">
+                    <div class="recipe-hero">
+                        <img src="${receta.imagen}" alt="${receta.nombre}" 
+                             onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80'">
+                        <div class="recipe-badge">$${receta.precio}</div>
+                    </div>
+                    
+                    <div class="recipe-content">
+                        <div class="recipe-header">
+                            <div>
+                                <h1 class="recipe-title">${receta.nombre}</h1>
+                                <p class="recipe-description">${receta.descripcion}</p>
+                                
+                                <div class="recipe-meta">
+                                    <div class="meta-item">
+                                        <i class="fas fa-clock"></i>
+                                        <span>${receta.tiempo || '15-20min'}</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <i class="fas fa-fire"></i>
+                                        <span>${receta.calorias || '350-450cal'}</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <i class="fas fa-users"></i>
+                                        <span>${receta.servings || '2 personas'}</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <i class="fas fa-toggle-${receta.activa ? 'on' : 'off'}"></i>
+                                        <span>${receta.activa ? 'En menú' : 'Oculta'}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="recipe-details">
+                            <div class="ingredients-section">
+                                <h2 class="section-title">
+                                    <i class="fas fa-shopping-basket"></i>
+                                    Ingredientes
+                                </h2>
+                                <ul class="ingredients-list">
+                                    ${receta.ingredientes.map(ingrediente => `
+                                        <li>${ingrediente}</li>
+                                    `).join('')}
+                                </ul>
+                            </div>
+
+                            <div class="steps-section">
+                                <h2 class="section-title">
+                                    <i class="fas fa-list-ol"></i>
+                                    Preparación
+                                </h2>
+                                <ol class="steps-list">
+                                    ${receta.pasos.map((paso, index) => `
+                                        <li>${paso}</li>
+                                    `).join('')}
+                                </ol>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button class="btn btn-primary" onclick="descargarPDFDesdeDetalle(${recetaId})">
+                                <i class="fas fa-file-pdf"></i>
+                                Descargar PDF
+                            </button>
+                            <button class="btn btn-secondary" onclick="volverAlRecetario()">
+                                <i class="fas fa-arrow-left"></i>
+                                Volver al Recetario
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function volverAlRecetario() {
+            window.location.href = 'main.html';
+        }
+
+        function descargarPDFDesdeDetalle(index) {
+            const recetas = JSON.parse(localStorage.getItem('recetas')) || [];
+            const receta = recetas[index];
+            
+            if (!receta) {
+                alert('Error: Receta no encontrada');
+                return;
+            }
+
+            const contenido = `
+                <h1>${receta.nombre}</h1>
+                <p><strong>Descripción:</strong> ${receta.descripcion}</p>
+                <p><strong>Precio:</strong> $${receta.precio}</p>
+                <p><strong>Tiempo de preparación:</strong> ${receta.tiempo}</p>
+                <p><strong>Calorías:</strong> ${receta.calorias}</p>
+                <p><strong>Porciones:</strong> ${receta.servings}</p>
+                
+                <h2>Ingredientes:</h2>
+                <ul>
+                    ${receta.ingredientes.map(ing => `<li>${ing}</li>`).join('')}
+                </ul>
+                
+                <h2>Pasos de Preparación:</h2>
+                <ol>
+                    ${receta.pasos.map(paso => `<li>${paso}</li>`).join('')}
+                </ol>
+                
+                <hr>
+                <p><em>Receta generada desde Sabores - ${new Date().toLocaleDateString()}</em></p>
+            `;
+            
+            const ventana = window.open('', '_blank');
+            ventana.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>${receta.nombre} - Receta</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; margin: 20px; }
+                        h1 { color: #2c5530; border-bottom: 2px solid #2c5530; padding-bottom: 10px; }
+                        h2 { color: #4a7c59; margin-top: 20px; }
+                        ul, ol { margin: 10px 0; }
+                        li { margin: 5px 0; }
+                        hr { margin: 30px 0; border: 1px solid #ddd; }
+                    </style>
+                </head>
+                <body>
+                    ${contenido}
+                </body>
+                </html>
+            `);
+            ventana.document.close();
+            
+            setTimeout(() => {
+                ventana.print();
+            }, 250);
+        }
+    </script>
+</body>
+</html>

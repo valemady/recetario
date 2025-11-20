@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SABORES - Inicio</title>
+    <link rel="stylesheet" href="css/auth.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="auth-page">
+    <div class="auth-container">
+        <div class="auth-header">
+            <div class="logo">
+                <i class="fas fa-utensils"></i>
+                <h1>SABORES</h1>
+            </div>
+            <p class="tagline">Sistema de Gestión de Restaurante</p>
+        </div>
+
+        <div class="auth-tabs">
+            <button class="tab-btn active" data-tab="login">INICIAR SESIÓN</button>
+            <button class="tab-btn" data-tab="register">REGISTRARSE</button>
+        </div>
+
+        <!-- Formulario de Login -->
+        <div id="login" class="auth-form active">
+            <form id="loginForm" class="form">
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="loginEmail" placeholder="Correo electrónico" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="loginPassword" placeholder="Contraseña" required>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-sign-in-alt"></i>
+                    INGRESAR AL SISTEMA
+                </button>
+            </form>
+        </div>
+
+        <!-- Formulario de Registro -->
+        <div id="register" class="auth-form">
+            <form id="registerForm" class="form">
+                <div class="input-group">
+                    <i class="fas fa-user"></i>
+                    <input type="text" id="registerName" placeholder="Nombre completo" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-envelope"></i>
+                    <input type="email" id="registerEmail" placeholder="Correo electrónico" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="registerPassword" placeholder="Contraseña (mínimo 6 caracteres)" required minlength="6">
+                </div>
+                <button type="submit" class="btn btn-secondary">
+                    <i class="fas fa-user-plus"></i>
+                    CREAR CUENTA
+                </button>
+            </form>
+        </div>
+
+        <div class="auth-footer">
+            <p>&copy; 2024 SABORES Restaurant. Todos los derechos reservados.</p>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+</body>
+</html>
